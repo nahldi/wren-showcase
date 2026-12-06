@@ -1,0 +1,179 @@
+{
+  "_about": "Entirely synthetic parser and timing fixtures. Text, chunk boundaries and millisecond offsets were authored for deterministic tests; they are not recordings, user history, live model output or performance measurements.",
+  "tag": {
+    "firstBoxMs": 800,
+    "doneMs": 3000,
+    "deltas": [
+      [
+        200,
+        "["
+      ],
+      [
+        350,
+        "SHEET:auto:Five inputs, one panel]\n"
+      ],
+      [
+        500,
+        "A sample display combines five inputs. "
+      ],
+      [
+        650,
+        "[NO"
+      ],
+      [
+        800,
+        "DE:panel:Panel]\n"
+      ],
+      [
+        950,
+        "[NODE:a:Alpha] [ED"
+      ],
+      [
+        1100,
+        "GE:a>panel:Reading]\n"
+      ],
+      [
+        1250,
+        "[NODE:b:Be"
+      ],
+      [
+        1400,
+        "ta] [EDGE:b>panel:Status]\n"
+      ],
+      [
+        1550,
+        "[NODE:c:Gamma] "
+      ],
+      [
+        1700,
+        "[EDGE:c>panel:Level]\n"
+      ],
+      [
+        1850,
+        "[NODE:d:Delta] [EDGE:"
+      ],
+      [
+        2000,
+        "d>panel:Rate]\n"
+      ],
+      [
+        2150,
+        "[NODE:e:Epsilon] [EDGE:e>"
+      ],
+      [
+        2300,
+        "panel:Count]\n"
+      ],
+      [
+        2450,
+        "Each arrow identifies one input. "
+      ],
+      [
+        2600,
+        "[CAP"
+      ],
+      [
+        2750,
+        "TION:Inputs remain distinct while sharing one display.]"
+      ],
+      [
+        2900,
+        "\n[SHEET:"
+      ],
+      [
+        3000,
+        "close]"
+      ]
+    ]
+  },
+  "early": {
+    "firstBoxMs": 900,
+    "doneMs": 3300,
+    "deltas": [
+      [
+        150,
+        "[SHEET:"
+      ],
+      [
+        300,
+        "auto:A sample signal display]\n"
+      ],
+      [
+        450,
+        "Five fictional inputs feed a central panel. "
+      ],
+      [
+        600,
+        "[NODE:"
+      ],
+      [
+        750,
+        "panel:"
+      ],
+      [
+        900,
+        "Panel]\n"
+      ],
+      [
+        1050,
+        "[NO"
+      ],
+      [
+        1200,
+        "DE:a:Alpha] [EDGE:a>panel:Reading]\n"
+      ],
+      [
+        1350,
+        "[NODE:b:Beta] [EDGE:b>"
+      ],
+      [
+        1500,
+        "panel:Status]\n"
+      ],
+      [
+        1650,
+        "[NODE:c:Gamma] [ED"
+      ],
+      [
+        1800,
+        "GE:c>panel:Level]\n"
+      ],
+      [
+        1950,
+        "[NODE:d:Del"
+      ],
+      [
+        2100,
+        "ta] [EDGE:d>panel:Rate]\n"
+      ],
+      [
+        2250,
+        "[NODE:e:Epsilon] "
+      ],
+      [
+        2400,
+        "[EDGE:e>panel:Count]\n"
+      ],
+      [
+        2550,
+        "The labels describe independent signal types. "
+      ],
+      [
+        2700,
+        "[CAPTION:One display can preserve the source of every input.]"
+      ],
+      [
+        2850,
+        "\n"
+      ],
+      [
+        3000,
+        "[SHEET:cl"
+      ],
+      [
+        3300,
+        "ose]"
+      ]
+    ]
+  }
+}

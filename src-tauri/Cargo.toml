@@ -1,0 +1,86 @@
+[package]
+name = "wren"
+version = "0.1.0"
+description = "Wren desktop companion"
+edition = "2021"
+
+[lib]
+name = "wren_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["process", "io-util", "time", "sync", "macros", "rt-multi-thread", "net"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream", "json", "gzip", "brotli"] }
+futures-util = "0.3"
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+sha2 = "0.10"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+# The AVX2 path is off by default and the crate ships a mozjpeg-ported forward DCT plus a
+# converter for exactly the BGRA input capture.rs hands it, selected at runtime with
+# `is_x86_feature_detected!("avx2")` and falling back to the scalar path. Encoding was the
+# leading suspect for the unexplained 57 ms of an 81 ms capture; the phase split in capture.rs
+# is what will say whether it was.
+jpeg-encoder = { version = "0.6", features = ["simd"] }
+parking_lot = "0.12"
+# Same version Tauri links, so there is one WebView2 binding in the build. Used only to tell a
+# webview it may trim its own memory while it is idle.
+webview2-com = "0.39"
+windows-core = "0.62"
+
+[dependencies.windows]
+version = "0.61"
+features = [
+  "Win32_Foundation",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_Graphics_Gdi",
+  "Win32_Graphics_Dwm",
+  "Win32_UI_HiDpi",
+  "Win32_System_Threading",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Registry",
+  "Win32_Security_Cryptography",
+  "Win32_System_Com",
+  "Win32_System_Ole",
+  "Win32_System_Variant",
+  "Win32_System_DataExchange",
+  "Win32_System_Memory",
+  "Win32_UI_Accessibility",
+  "Win32_UI_Shell",
+  "Win32_UI_Shell_PropertiesSystem",
+  "Win32_System_Com_StructuredStorage",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_JobObjects",
+  "Win32_System_SystemInformation",
+  "Win32_System_Time",
+  "Win32_System_ProcessStatus",
+  "Foundation",
+  "Foundation_Collections",
+  "Graphics_Imaging",
+  "Media_Ocr",
+  "Storage_Streams",
+  "Globalization",
+  "Data_Xml_Dom",
+  "UI_Notifications",
+]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2

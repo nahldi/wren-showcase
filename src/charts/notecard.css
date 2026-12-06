@@ -1,0 +1,94 @@
+                                                                                                                                                                                   
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                                                                      
+                                                                          
+.chart-card {
+  box-sizing: border-box;
+  padding: 14px;
+  pointer-events: none;
+  background-color: var(--note-paper, #f8f4ea);
+  background-image: var(--note-grid-image, none);
+  background-size: var(--note-grid-step, 16px) var(--note-grid-step, 16px);
+  background-position: -1px -1px;
+  border-radius: var(--note-radius, 10px);
+  box-shadow: var(--note-shadow, 0 10px 28px rgba(40, 34, 24, 0.2)), inset 0 0 0 1px var(--note-hairline, rgba(59, 52, 40, 0.14));
+}
+
+.chart-card > svg {
+  display: block;
+  overflow: visible;
+}
+
+.chart-card[data-theme='dark'] {
+  background-color: #1c1c1e;
+  background-image: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+                                                                                             
+                                                                                           
+                                                                                              
+                                                                                              
+                                                                                                
+                                                         
+.chart-card-host .chart-card,
+.chart-card-host .chart-card[data-theme='dark'] {
+  background-color: var(--surface);
+  background-image: none;
+  border-radius: 0 var(--radius-12, 12px) var(--radius-12, 12px) var(--radius-12, 12px);
+  box-shadow: var(--shadow-float);
+}
+
+                                                                                                
+                                                                                                 
+                                                                                                
+                                   
+html .ink-sheet {
+  --pen-paper: var(--surface);
+  --pen-paper-ink: var(--ink);
+  --pen-caption-ink: var(--ink-2);
+  background-color: var(--surface);
+  background-image: none;
+  border-radius: var(--radius-12, 12px);
+  box-shadow: var(--shadow-float);
+}
+
+html .ink-sheet[data-tabbed='true'] {
+  border-radius: 0 var(--radius-12, 12px) var(--radius-12, 12px) var(--radius-12, 12px);
+}
+
+html .ink-sheet-note,
+html .ink-sheet .sheet-note {
+  font: 400 14px/18px var(--note-font);
+}
+
+html .ink-sheet .sheet-label,
+html .ink-sheet .sheet-callout-text {
+  font: 400 14px/16px var(--note-font);
+}
+
+html .ink-sheet .sheet-small {
+  font: 400 13px/14px var(--note-font);
+}
+
+html .ink-sheet .sheet-text {
+  font: 400 15px/19px var(--note-font);
+}
+
+html .ink-sheet .tag-num,
+html .ink-sheet .sheet-callout-step {
+  font: 400 12px/14px var(--note-font);
+}

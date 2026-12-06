@@ -1,0 +1,44 @@
+{
+  "name": "wren",
+  "productName": "Wren",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A calm AI companion that lives beside your cursor: sees your screen, talks, points, and runs tasks with the model you choose.",
+  "scripts": {
+    "dev": "tauri dev",
+    "build:web": "vite build",
+    "build": "tauri build",
+    "build:debug": "tauri build --debug --no-bundle",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test --test-timeout=120000 \"tests/**/*.test.mjs\" \"src/**/*.test.ts\""
+  },
+  "//": "Surfaces are built by three people at once. WREN_SURFACES=none builds the core against placeholder pages, WREN_SURFACES=overlay,panel narrows the build to those pages.",
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible-mono": "5.3.0",
+    "@fontsource/atkinson-hyperlegible-next": "5.3.0",
+    "@tauri-apps/api": "^2.12.4",
+    "three": "0.186.1"
+  },
+  "optionalDependencies": {
+    "kokoro-js": "^1.2.1",
+    "phonon-tts": "0.7.1"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@tailwindcss/vite": "^4.3.3",
+    "@tauri-apps/cli": "^2.12.4",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "lucide-react": "^1.63.0",
+    "motion": "^14.7.1",
+    "perfect-freehand": "^1.2.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.5"
+  }
+}

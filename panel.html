@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+                                                                                                     
+                                                                                       
+    <link rel="icon" href="data:," />
+    <title>Wren</title>
+    <script>
+                                                                                    
+      try {
+        var host = '__TAURI_INTERNALS__' in window ? 'tauri' : 'web';
+        document.documentElement.dataset.host = host;
+                                                                                                              
+        if (host === 'web' && new URLSearchParams(location.search).get('preview') === 'mica') {
+          document.documentElement.dataset.host = 'tauri';
+          document.documentElement.dataset.preview = 'mica';
+        }
+        var pref = localStorage.getItem('dth.theme');
+        if (pref === 'light' || pref === 'dark') document.documentElement.dataset.theme = pref;
+      } catch (e) {}
+    </script>
+    <style>
+                                                                                                              
+                                                               
+      #boot {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font: 14px/20px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+                                                                                              
+                                                        
+        --boot-surface: #fcfcfa;
+        --boot-ink: #1a1a18;
+        --boot-ink-2: #54524d;
+        --boot-on-ink: #fcfcfa;
+        --boot-edge: #86847e;
+        color: var(--boot-ink);
+        background: #f3f2ee;
+      }
+      @media (prefers-color-scheme: dark) {
+        #boot {
+          --boot-surface: #1a1a18;
+          --boot-ink: #f1efea;
+          --boot-ink-2: #b5b3ac;
+          --boot-on-ink: #1a1a18;
+          --boot-edge: #76746e;
+          background: #121211;
+        }
+      }
+      #boot .card {
+        max-width: 440px;
+        padding: 16px;
+        border-radius: 12px;
+        background: var(--boot-surface);
+      }
+      #boot h1 {
+        font: 500 16px/22px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+        margin: 0 0 4px;
+      }
+      #boot p {
+        margin: 0 0 8px;
+        font-size: 13px;
+        line-height: 18px;
+        color: var(--boot-ink-2);
+      }
+      #boot code {
+        font: 12px/1.4 "Cascadia Mono", Consolas, monospace;
+        user-select: text;
+        word-break: break-all;
+      }
+      #boot .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      #boot button {
+        font: 500 14px/20px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+        height: 32px;
+        padding: 0 12px;
+        border: 0;
+        border-radius: 8px;
+        color: inherit;
+        background: transparent;
+        box-shadow: inset 0 0 0 1px var(--boot-edge);
+        cursor: default;
+      }
+      #boot button.primary {
+        padding: 0 16px;
+        background: var(--boot-ink);
+        color: var(--boot-on-ink);
+        box-shadow: none;
+      }
+      #boot button:focus-visible {
+        outline: 2px solid var(--boot-ink);
+        outline-offset: 2px;
+      }
+                                                                                 
+      #boot .pulse {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #3fb97f;
+        margin-right: 8px;
+        vertical-align: 1px;
+      }
+      #boot .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div id="boot" role="status" aria-live="polite">
+        <div class="card">
+          <div id="boot-wait">
+            <h1><span class="pulse" aria-hidden="true"></span>Wren is starting</h1>
+            <p>The window is loading its page. This takes a moment on first open.</p>
+          </div>
+          <div id="boot-fail" class="hidden" role="alert">
+            <h1>The window did not finish loading</h1>
+            <p id="boot-why">Wren itself is still running: the companion and the hotkeys work, and the tray icon is there.</p>
+            <p>The log is at <code id="boot-log">%APPDATA%\Wren\logs</code>.</p>
+            <div class="row">
+              <button type="button" class="primary" id="boot-reload">Try again</button>
+              <button type="button" id="boot-openlog">Open the log folder</button>
+              <button type="button" id="boot-quit">Quit Wren</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+                                                                                                                
+                                             
+      (function () {
+        var T = window.__TAURI_INTERNALS__;
+        var call = function (cmd, args) {
+          return T && T.invoke ? T.invoke(cmd, args || {}) : Promise.reject(new Error('not inside Wren'));
+        };
+        var firstError = null;
+        window.__wrenMounted = false;
+        window.__wrenBootFail = function (why) {
+          var wait = document.getElementById('boot-wait');
+          var fail = document.getElementById('boot-fail');
+          var boot = document.getElementById('boot');
+          if (!fail || !boot || !document.body.contains(boot)) return;
+          if (wait) wait.classList.add('hidden');
+          fail.classList.remove('hidden');
+          var p = document.getElementById('boot-why');
+          if (p && why) p.textContent = why + ' Wren itself is still running: the companion and the hotkeys work, and the tray icon is there.';
+          call('log_path')
+            .then(function (path) {
+              var c = document.getElementById('boot-log');
+              if (c && path) c.textContent = String(path).replace(/[\\/][^\\/]*$/, '');
+            })
+            .catch(function () {});
+          try {
+            call('error_log_add', { area: 'panel', message: 'The panel page did not mount', detail: String(why || '') }).catch(function () {});
+          } catch (e) {}
+        };
+        window.addEventListener('error', function (e) {
+          if (window.__wrenMounted) return;
+          firstError = firstError || (e && e.message ? e.message : 'script error');
+          window.__wrenBootFail('The page script failed: ' + firstError + '.');
+        });
+        window.addEventListener('unhandledrejection', function (e) {
+          if (window.__wrenMounted) return;
+          var r = e && e.reason;
+          firstError = firstError || (r && r.message ? r.message : String(r || 'promise rejected'));
+          window.__wrenBootFail('The page script failed: ' + firstError + '.');
+        });
+        setTimeout(function () {
+          if (!window.__wrenMounted) window.__wrenBootFail('Nothing drew after ten seconds.');
+        }, 10000);
+        document.addEventListener('click', function (e) {
+          var t = e.target;
+          if (!t || !t.id) return;
+          if (t.id === 'boot-reload') location.reload();
+          if (t.id === 'boot-quit') call('app_quit').catch(function () {});
+          if (t.id === 'boot-openlog')
+            call('log_path')
+              .then(function (path) {
+                return call('open_target', { target: String(path).replace(/[\\/][^\\/]*$/, '') });
+              })
+              .catch(function () {});
+        });
+      })();
+    </script>
+    <script type="module" src="/src/panel/main.tsx"></script>
+  </body>
+</html>

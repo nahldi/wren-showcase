@@ -1,0 +1,177 @@
+  
+                                                                                                                                              
+   
+
+
+
+
+
+
+
+
+
+:root {
+                                                                                
+  --bezel: #0b0b0c;
+  --on-bezel: #f1efea;
+  --on-bezel-2: #a9a7a0;
+  --bezel-line: #ffffff2e;
+  --bezel-fill: #ffffff1a;
+  --bezel-working: #3fb97f;
+  --bezel-waiting: #ffa24a;
+  --bezel-failed: #e5484d;
+  --bezel-calm: #5a94e8;
+  --accent: #ffd426;
+  --on-accent: #1a1a18;
+  --mark-core: #ffd426;
+  --mark-casing: #0b0b0c;
+
+              
+  --canvas: #f3f2ee;
+  --surface: #fcfcfa;
+  --fill: #ecebe6;
+  --fill-strong: #e0ded8;
+  --hairline: #1a1a181f;
+  --edge: #86847e;
+  --ink: #1a1a18;
+  --ink-2: #54524d;
+  --ink-3: #6b6963;
+  --on-ink: #fcfcfa;
+  --accent-ink: #735700;
+  --focus: #1a1a18;
+  --selection: #ffd42680;
+  --state-working: #1b8446;
+  --state-waiting: #c26a0c;
+  --state-failed: #a51d15;
+  --state-calm: #2a5cc4;
+  --danger: #b3261e;
+  --danger-wash: #fbecea;
+  --shadow-hung: 0 0 0 1px #1a1a1829, 0 16px 40px -12px #1a1a1852;
+  --shadow-float: 0 0 0 1px #1a1a1829, 0 8px 24px -8px #1a1a1840;
+  --shadow-none: none;
+
+                                                                                               
+                                                                                           
+  --font-sans: "Atkinson Hyperlegible Next", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", "Cascadia Mono", Consolas, monospace;
+  --type-display: 500 28px/34px var(--font-sans);
+  --track-display: -0.01em;
+  --type-transcript: 400 18px/26px var(--font-sans);
+  --type-heading: 500 20px/26px var(--font-sans);
+  --type-title: 500 16px/22px var(--font-sans);
+  --type-body: 400 14px/20px var(--font-sans);
+  --type-body-strong: 500 14px/20px var(--font-sans);
+  --type-small: 400 13px/18px var(--font-sans);
+  --type-label: 500 12px/16px var(--font-sans);
+  --type-sliver: 500 11px/14px var(--font-sans);
+  --track-sliver: 0.01em;
+  --type-code: 400 13px/20px var(--font-mono);
+  --type-meta: 400 11px/16px var(--font-mono);
+  --type-keycap: 500 11px/16px var(--font-mono);
+
+                                
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+                       
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-tab: 11px;
+
+                                                                                     
+                                                                                
+  --notch-w: 126px;
+  --notch-h: 22px;
+  --peek-w: 384px;
+  --peek-h: 520px;
+  --handle-h: 28px;
+  --row-h: 36px;
+  --row-h-2: 56px;
+  --quickbar-w: 640px;
+  --quickbar-h: 48px;
+  --nav-row-h: 32px;
+  --control-h: 32px;
+  --control-h-sm: 24px;
+  --icon: 16px;
+  --field-mark: 8px;
+
+               
+  --duration-press: 120ms;
+  --duration-pop: 160ms;
+  --duration-open: 240ms;
+  --duration-grow: 380ms;
+  --duration-close: 140ms;
+  --duration-arm: 600ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-hung: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root[data-theme="dark"] {
+  --canvas: #121211;
+  --surface: #1a1a18;
+  --fill: #252523;
+  --fill-strong: #30302d;
+  --hairline: #f1efea1a;
+  --edge: #76746e;
+  --ink: #f1efea;
+  --ink-2: #b5b3ac;
+  --ink-3: #918f88;
+  --on-ink: #1a1a18;
+  --accent-ink: #ffd426;
+  --focus: #ffd426;
+  --selection: #ffd4264d;
+  --state-working: #3fb97f;
+  --state-waiting: #ffa24a;
+  --state-failed: #e5484d;
+  --state-calm: #5a94e8;
+  --danger: #f47d77;
+  --danger-wash: #2b1716;
+  --shadow-hung: 0 0 0 1px #ffffff1f, 0 16px 40px -12px #000000b3;
+  --shadow-float: 0 0 0 1px #ffffff1f, 0 8px 24px -8px #00000099;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #121211;
+    --surface: #1a1a18;
+    --fill: #252523;
+    --fill-strong: #30302d;
+    --hairline: #f1efea1a;
+    --edge: #76746e;
+    --ink: #f1efea;
+    --ink-2: #b5b3ac;
+    --ink-3: #918f88;
+    --on-ink: #1a1a18;
+    --accent-ink: #ffd426;
+    --focus: #ffd426;
+    --selection: #ffd4264d;
+    --state-working: #3fb97f;
+    --state-waiting: #ffa24a;
+    --state-failed: #e5484d;
+    --state-calm: #5a94e8;
+    --danger: #f47d77;
+    --danger-wash: #2b1716;
+    --shadow-hung: 0 0 0 1px #ffffff1f, 0 16px 40px -12px #000000b3;
+    --shadow-float: 0 0 0 1px #ffffff1f, 0 8px 24px -8px #00000099;
+  }
+}
+
+                                                                                                 
+                                                                                                  
+@media (prefers-contrast: more) {
+  :root:not(#wren-contrast) {
+    --hairline: var(--edge);
+  }
+}

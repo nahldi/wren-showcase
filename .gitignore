@@ -1,0 +1,42 @@
+# Build output and dependencies
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/schemas/
+*.log
+
+# HeyClicky material: observed only, never read or copied (COORD rule 2). Never commit it.
+reference/
+research/
+
+# Local tool state
+.claude/
+
+# Evidence media stays on this PC (screenshots of the operator's screen); the README and text notes are kept
+.agent/wren/evidence/**/*.png
+.agent/wren/evidence/**/*.jpg
+.agent/wren/evidence/**/*.jpeg
+.agent/wren/evidence/**/*.gif
+.agent/wren/evidence/**/*.webm
+.agent/wren/evidence/**/*.mp4
+.agent/wren/evidence/**/*.wav
+
+# Secrets and keys, should any ever land here
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+
+# Private development state and application data
+.agent/
+*.private.md
+*.jsonl
+*.sqlite
+*.sqlite3
+*.db
+secrets/
+credentials/
+*.p12
+*.jks
+*.keystore
